@@ -17,6 +17,8 @@ Sammlung von Verwaltungs-, Wartungs- und Deinstallations-Skripten für **Roster 
 | Skript | Pfad | Shell | Beschreibung |
 | :--- | :--- | :--- | :--- |
 | **Roster Agent deinstallieren** | `linux/agent/uninstall-roster-agent.sh` | `shell (Linux/macOS)` | Stoppt den Roster-Dienst, deregistriert ihn und löscht Binary sowie Konfigurationsdaten entkoppelt im Hintergrund. |
+| **Miyagi Backup-Check (ZFS+PBS)** | `linux/proxmox/check-miyagi-backup.sh` | `shell (Linux/macOS)` | Prüft ZFS-Replikation und PBS-Backup-Status über die lokalen CheckMK-Spool-Dateien des Miyagi-Workflows (funktioniert auch während der PBS-Host die meiste Zeit ausgeschaltet ist). Exit 0 = ok, Exit 1 = Fehler. Als Skript-Check (Exit-Code) in einer Richtlinie verwenden. |
+| **Proxmox/Debian/Ubuntu Update + Reboot** | `linux/proxmox/proxmox-debian-update-reboot.sh` | `shell (Linux/macOS)` | Erkennt PVE/Debian/Ubuntu automatisch. Auf PVE: aktualisiert zuerst alle laufenden LXC-Container, dann den Host mit ZFS-Snapshot vor dem Upgrade, rebootet nur bei `REBOOT=YES` **und** vorhandenem neuem Kernel (Checks: dpkg --audit, proxmox-boot-tool). Steuerung über Umgebungsvariablen `REBOOT`/`AUTOREMOVE`. |
 
 ### Windows
 
@@ -43,3 +45,7 @@ Sammlung von Verwaltungs-, Wartungs- und Deinstallations-Skripten für **Roster 
 
 * **Keine Zugangsdaten:** In diesem Repository werden keinerlei Server-URLs, API-Keys oder Enrollment-Tokens gespeichert.
 * **Vorab testen:** Alle Skripte vor dem flächendeckenden Rollout auf einem Testsystem prüfen.
+
+## 🙏 Credits
+
+Einige Skripte in diesem Repository basieren auf oder sind inspiriert von der großartigen Arbeit des [Bashclub](https://github.com/bashclub) (u. a. Miyagi-Backup-Workflow, Proxmox-ZFS-Tooling). Vielen Dank dafür!

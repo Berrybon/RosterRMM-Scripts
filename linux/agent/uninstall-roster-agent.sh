@@ -1,4 +1,10 @@
 #!/bin/sh
+# === ROSTER-META START (automatisch von GitHub Actions gepflegt, nicht manuell bearbeiten) ===
+# Skript:  uninstall-roster-agent.sh
+# Version: 7cf5064-dirty
+# Stand:   2026-12-03
+# Quelle:  https://github.com/Berrybon/RosterRMM-Scripts
+# === ROSTER-META END ===
 set -eu
 
 # Entkoppelt ausführen, damit der Agent sich nicht vor der Bereinigung selbst beendet

@@ -1,0 +1,39 @@
+name: Stamp script metadata
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "linux/**/*.sh"
+      - "linux/**/*.ps1"
+      - "windows/**/*.ps1"
+      - "windows/**/*.sh"
+      - "macos/**/*.sh"
+      - "macos/**/*.ps1"
+
+permissions:
+  contents: write
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Metadaten in Skript-Köpfe schreiben
+        run: bash .github/scripts/stamp-metadata.sh
+
+      - name: Änderungen committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A -- linux windows macos
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: Skript-Metadaten aktualisiert [skip ci]"
+            git push
+          else
+            echo "Keine Änderungen an Metadaten."
+          fi
