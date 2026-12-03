@@ -48,4 +48,4 @@ Sammlung von Verwaltungs-, Wartungs- und Deinstallations-Skripten für **Roster 
 
 ## 🙏 Credits
 
-Einige Skripte in diesem Repository basieren auf oder sind inspiriert von der großartigen Arbeit des [Bashclub](https://github.com/bashclub) (u. a. Miyagi-Backup-Workflow, Proxmox-ZFS-Tooling). Vielen Dank dafür!
+Einige Skripte in diesem Repository basieren auf oder sind inspiriert von der großartigen Arbeit des [Bashclub](https://github.com/bashclub) (u. a. miyagi-backup, proxmox-zfs-postinstall, trmm-scripts). Vielen Dank dafür!
